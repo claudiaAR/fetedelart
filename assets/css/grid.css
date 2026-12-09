@@ -147,10 +147,10 @@ article {
 
 .two_box_grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     grid-auto-rows: auto;
     grid-template-areas:
-        "left_image    right_text"
+        "left_image"
         "left_text     right_text"
         "left_text     right_text"
         "last_left_text     last_right_text"
@@ -324,6 +324,10 @@ article {
         flex-direction: row;
         padding: 1rem;
     }
+
+    .instagram-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 @media only screen and (max-width: 450px) {
     img {
@@ -434,3 +438,136 @@ article {
         background-color: #5553ec;
     }
   }
+
+.instagram-box {
+    background: #f8f8f8;
+    border-top: solid #000 1rem;
+    padding: 1.5rem;
+}
+
+.instagram-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.instagram-box-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.instagram-box-header a {
+    font-weight: bold;
+}
+
+.instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.instagram-grid a {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 0.5rem solid #000;
+    background: #ddd;
+}
+
+.instagram-grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.instagram-grid a:hover img {
+    transform: scale(1.04);
+}
+
+@media only screen and (max-width: 450px) {
+    .instagram-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .instagram-box-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.press-animation {
+    position: absolute;
+    z-index: 4;
+    right: -1%;
+    bottom: -3%;
+    width: 46%;
+    height: 96%;
+    pointer-events: none;
+    background: transparent;
+}
+
+.press-animation svg {
+    width: 100% !important;
+    height: 100% !important;
+    background: transparent;
+    mix-blend-mode: normal;
+}
+
+@media only screen and (max-width: 450px) {
+    .press-animation {
+        right: -8%;
+        width: 58%;
+        height: 82%;
+    }
+}
+
+.animation-toggle {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    z-index: 100;
+    right: 1rem;
+    bottom: 1rem;
+    min-width: 0;
+    width: 3rem;
+    height: 3rem;
+    padding: 0.7rem;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #000;
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+}
+
+.animation-toggle svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.animation-toggle .play-icon,
+.animation-toggle.is-paused .pause-icon {
+    display: none;
+}
+
+.animation-toggle.is-paused .play-icon {
+    display: block;
+}
+
+.animation-toggle:hover,
+.animation-toggle:focus-visible {
+    background: #ffdd00;
+}
+
+.animations-paused *,
+.animations-paused *::before,
+.animations-paused *::after {
+    animation-play-state: paused !important;
+}
