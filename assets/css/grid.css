@@ -2,6 +2,7 @@ body{
     margin: 0;
     font-family: 'helvetica';
     color: black;
+    overflow-x: hidden;
 }
 
 header {
@@ -113,7 +114,7 @@ li {
 footer {
     text-align: center;
     background-color:  #c1cdb8;
-    height: 100%;
+    height: auto;
     /* background-color:  #5553ec; */
 }
 
@@ -148,12 +149,8 @@ article {
 .two_box_grid {
     display: grid;
     grid-template-columns: 1fr;
+    grid-template-areas: "left_image";
     grid-auto-rows: auto;
-    grid-template-areas:
-        "left_image"
-        "left_text     right_text"
-        "left_text     right_text"
-        "last_left_text     last_right_text"
 }
 
 .text {
@@ -334,7 +331,49 @@ article {
         width: 100%;
     }
     .logo {
-        width: 30%;
+        width: 28%;
+        max-width: 8rem;
+        padding: 1rem;
+    }
+
+    header h1,
+    #page-title {
+        max-width: 12rem;
+        margin: 0;
+        font-size: clamp(1.1rem, 5vw, 1.5rem);
+        line-height: 1.1;
+    }
+
+    .image-reveal {
+        height: 24rem;
+        min-height: 24rem;
+    }
+
+    .revealed-logo {
+        display: block;
+        width: 56%;
+        max-width: 12rem;
+        top: 1rem;
+        left: 1rem;
+    }
+
+    .roller-art {
+        display: block;
+        width: 92%;
+        max-width: 22rem;
+        top: 0;
+        left: 50%;
+    }
+
+    .press-animation {
+        width: 62%;
+        height: 88%;
+        right: -12%;
+        bottom: -2%;
+    }
+
+    .instagram-box {
+        border-top-width: 0.75rem;
         padding: 1rem;
     }
 
@@ -353,11 +392,6 @@ article {
 
     .leftImage {
         border-bottom: none;
-    }
-
-    .image-reveal {
-        height: 28rem;
-        min-height: 28rem;
     }
 
     footer {

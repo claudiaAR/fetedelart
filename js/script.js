@@ -74,6 +74,8 @@ fetch('data/mock.json')
             autoplay: true,
             animationData,
           });
+
+          pressAnimation.setSpeed(0.5);
         })
         .catch((error) => console.error(error));
     }
