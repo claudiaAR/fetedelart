@@ -6,13 +6,17 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Fête de l'art utställning 2022</title>
 
-    <link rel="stylesheet" href="grid.css" />
+    <link rel="stylesheet" href="assets/css/grid.css" />
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous"/>
   </head>
 
   <body>
     <header class="span_animation">
-            <img class="logo" src="img/feteDelart.png" alt="Black and white cutout text that reads fete de l'art">
+            <img class="logo" src="assets/images/feteDelart.png" alt="Black and white cutout text that reads fete de l'art">
+            <h1 id="page-title">Fête de l'art utställning 2022</h1>
+            <nav class="site-nav">
+                <a href="medlemmar.html">Medlemmar</a>
+            </nav>
             <div class="names">
     
             </div>
@@ -21,271 +25,41 @@
     <main class="new_block">  
    <div class="two_box_grid">
         <article class="leftImage">
-        <img class="coverImage" src="img/IMG_3458.JPG" alt="Black and white cutout text that reads fete de l'art">
+        <div class="image-reveal">
+            <img class="coverImage" src="assets/images/IMG_3458.JPG" alt="Visitors viewing artwork at an exhibition">
+            <img class="revealed-logo" src="assets/images/feteDelart.png" alt="" aria-hidden="true">
+            <img class="roller-art" src="assets/images/ink-roller.png" alt="" aria-hidden="true">
+        </div>
+        <section class="instagram-box" aria-labelledby="instagram-heading">
+            <div class="instagram-box-header">
+                <h2 id="instagram-heading">Instagram</h2>
+                <a href="https://www.instagram.com/fetedelart_gbg/" target="_blank" rel="noopener noreferrer">@fetedelart_gbg</a>
+            </div>
+            <div class="instagram-grid" id="instagram-grid"></div>
+        </section>
         </article>
-        <article class="rightText">
+        <div id="press-animation" class="press-animation" aria-hidden="true"></div>
+        <!-- <article class="rightText">
+            <a class="members-link" href="medlemmar.html">Medlemmar <span aria-hidden="true">&rarr;</span></a>
             <div class="text">
-                <ul>
-                    <h3>Medlemmar</h3>
-                    <li>Aina Lord</li> 
-                    <li>Claudia Aranda</li>
-                    <li>Karl Krook</li> 
-                    <li>Kristin Wiklund</li>
-                    <li>John Manceau</li>
-                    <li>Vilma Lundholm</li>
-                    <li>Viyan Yousef Sozali</li>
-                    <li>Joakim Nyberg</li>
-                    <li>Maja Lindgren</li>
-                </ul>
+                <h3 id="members-heading">Medlemmar</h3>
+                <ul id="member-list"></ul>
             </div>
      
-        </article>
+        </article> -->
         </div>
-        <!--  <div class="two_box_grid">
-            <article class="leftText">
-            <h1 class="move_in_right">Claudia Aranda</h1>
-            <div class="text">
-                <ul>
-                    <li>9.</li> 
-                    <li>It's a mess</li>
-                    <li>Teknik: Torrnål</li> 
-                    <li>Pris: 1500:- </li>
-                </ul>
-                <ul>
-                    <li>10.</li> 
-                    <li>It's a mess</li>
-                    <li>Teknik: Torrnål</li> 
-                    <li>Pris: 1500:- </li>
-                </ul>
-            </div>
-            </article>
-            <article class="rightText">
-            <h1 class="move_in_right">Tobias Liljeborg</h1>
-            <div class="text">
-                <ul>
-                    <li>11.</li> 
-                    <li>Björkskog</li>
-                    <li>Teknik: Akvarell</li> 
-                    <li>Pris: 4000:-</li>
-                </ul>
-              <ul>
-               <li>12.</li> 
-                <li>Kust</li>
-                <li>Teknik: Akvarell</li> 
-                <li>Pris: 4500:-</li>
-              </ul>
-              <ul>
-                <li>13.</li> 
-                <li>Hus i vinterlandskap</li>
-                <li>Teknik: Akvarell</li> 
-                <li>Pris: 4000:-</li>
-              </ul>
-              <ul>
-                <li>30.</li> 
-                <li>Arktisk natt</li>
-                <li>Teknik: Akvarell</li> 
-                <li>Pris: 2000:-</li>
-              </ul>
-              <ul>
-                <li>31.</li> 
-                <li>Björk</li>
-                <li>Teknik: Akvarell</li> 
-                <li>Pris: 2000:-</li>
-              </ul>
-              <ul>
-                <li>32.</li> 
-                <li>Röd himmel</li>
-                <li>Teknik: Akvarell</li> 
-                <li>Pris: 2800:-</li>
-              </ul>
-              <ul>
-                <li>33.</li> 
-                <li>Månljus</li>
-                <li>Teknik: Akvarell</li> 
-                <li>Pris: 2800:-</li>
-              </ul>
-            </div>
-            </article>
-            </div>
-      <div class="two_box_grid">
-        <article class="leftText">
-            <h1 class="move_in_right">Karl Krook</h1>
-            <div class="text">
-                <ul>
-                    <li>14.</li> 
-                    <li>Drömhus 1</li>
-                    <li>Teknik: Etsning</li> 
-                    <li>Pris: 700:-</li>
-                </ul>
-                <ul>
-                    <li>15.</li> 
-                    <li>Drömhus 2</li>
-                    <li>Teknik: Etsning</li> 
-                    <li>Pris: 700:-</li>
-                </ul>
-                <ul>
-                    <li>16.</li> 
-                    <li>Drömhus 3</li>
-                    <li>Teknik: Etsning</li> 
-                    <li>Pris: 700:-</li>
-                </ul>
-                <ul>
-                    <li>17.</li> 
-                    <li>Drömhus 4</li>
-                    <li>Teknik: Etsning</li> 
-                    <li>Pris: 700:-</li>
-                </ul>
-                <ul>
-                    <li>18.</li> 
-                    <li>Blått hus gröna blad</li>
-                    <li>Teknik: Reduktionstryck linolium</li> 
-                    <li>Pris: 1200:- </li>
-                </ul>
-                <ul>
-                    <li>19.</li> 
-                    <li>Rött hus turkosa blad</li>
-                    <li>Teknik: Reduktionstryck linolium</li> 
-                    <li>Pris: 1000:- </li>
-                </ul>
-                <ul>
-                    <li>34.</li> 
-                    <li>Målnhus</li>
-                    <li>Teknik: Reduktionstryck linolium</li> 
-                    <li>Pris: 1000:- </li>
-                </ul>
-                <ul>
-                    <li>35.</li> 
-                    <li>Rött hus och blad</li>
-                    <li>Teknik: Reduktionstryck linolium</li> 
-                    <li>Pris: 1000:- </li>
-                </ul>
-                <ul>
-                    <li>36.</li> 
-                    <li>Spökhus</li>
-                    <li>Teknik: Reduktionstryck linolium</li> 
-                    <li>Pris: 800:- </li>
-                </ul>
-                <ul>
-                    <li>37.</li> 
-                    <li>Orange hus</li>
-                    <li>Teknik: Reduktionstryck linolium</li> 
-                    <li>Pris: 800:- </li>
-                </ul>
-                <ul>
-                    <li>38.</li> 
-                    <li>Rökhus</li>
-                    <li>Teknik: Reduktionstryck linolium</li> 
-                    <li>Pris: 800:- </li>
-                </ul>
-                <ul>
-                    <li>39.</li> 
-                    <li>Gröna blad</li>
-                    <li>Teknik: Reduktionstryck linolium</li> 
-                    <li>Pris: 800:- </li>
-                </ul>
-                <ul>
-                    <li>40.</li> 
-                    <li>Spökhus 2</li>
-                    <li>Teknik: Reduktionstryck linolium</li> 
-                    <li>Pris: 800:- </li>
-                </ul>
-                <ul>
-                    <li>41.</li> 
-                    <li>Koja</li>
-                    <li>Teknik: Linolium</li> 
-                    <li>Pris: 700:- </li>
-                </ul>
-                <ul>
-                    <li>42.</li> 
-                    <li>Hus i sallad</li>
-                    <li>Teknik: Linolium</li> 
-                    <li>Pris: 900:- </li>
-                </ul>
-               
-          </div>
-        </article>
-        <article class="rightText">
-            <h1 class="move_in_right">Kristin Wiklund</h1>
-            <div class="text">
-              <ul>
-               <li>20.</li> 
-                <li>Inside the jewelry box 1</li>
-                <li>Teknik: Cyanotype</li> 
-                <li>Pris: 200:- </li>
-              </ul>
-              <ul>
-               <li>21.</li> 
-               <li>Inside the jewelry box 2</li>
-               <li>Teknik: Cyanotype</li> 
-               <li>Pris: 200:-</li>
-              </ul>
-              <ul>
-               <li>22.</li> 
-               <li>Inside the jewelry box 3</li>
-               <li>Teknik: Cyanotype</li> 
-               <li>Pris: 200:-</li>
-              </ul>
-              <ul>
-               <li>23.</li> 
-               <li>Inside the jewelry box 4</li>
-               <li>Teknik: Cyanotype</li> 
-               <li>Pris: 200:-</li>
-              </ul>
-              <ul>
-               <li>24.</li> 
-               <li>Outside the jewelry box 4</li>
-               <li>Teknik: Silver och glas</li> 
-               <li>Pris: Privat </li>
-              </ul>
-          </div>
-        </article>
-    </div>
-    <div class="two_box_grid">
-        <article class="leftText">
-            <h1 class="move_in_right">Aina Lord</h1>
-            <div class="text">
-                <ul>
-                    <li>26.</li> 
-                    <li>Ymir</li>
-                    <li>Teknik: Fotografi</li> 
-                    <li>Pris: 400:- </li>
-                </ul>
-                <ul>
-                    <li>27.</li> 
-                    <li>Deimos</li>
-                    <li>Teknik: Fotografi</li> 
-                    <li>Pris: 400:- </li>
-                </ul>
-                <ul>
-                    <li>28.</li> 
-                    <li>Luna</li>
-                    <li>Teknik: Fotografi</li> 
-                    <li>Pris: 400:- </li>
-                </ul>
-                <ul>
-                    <li>29</li> 
-                    <li>Galatea</li>
-                    <li>Teknik: Fotografi</li> 
-                    <li>Pris: 400:- </li>
-                </ul>
-            </div>
-        </article>
-    </div>
-    <div class="two_box_grid">
-        <article class="lastRightText">
-         
-            <ul>
-                <li>Öl 20 kr </li>
-                <li>Tel: 0739-48 61 88</li>
-            </ul>
-        </article>
-    </div> -->
-   
     <footer class="span_animation">
-        <a href="https://www.instagram.com/fetedelart_gbg/">
-            <img class="instagram" src="img/Instagram-Glyph-Black-Logo.wine.png" />
+        <a id="instagram-link" href="https://www.instagram.com/fetedelart_gbg/">
+            <img class="instagram" src="assets/images/Instagram-Glyph-Black-Logo.wine.png" alt="Instagram" />
         </a>
     </footer>
     </main>
+    <button id="animation-toggle" class="animation-toggle" type="button" aria-pressed="false" aria-label="Pause animations">
+      <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.8v14.4L19 12 8 4.8Z"/></svg>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="js/script.js"></script>
   </body>
 </html>

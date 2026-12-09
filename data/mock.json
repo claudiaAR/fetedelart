@@ -1,0 +1,52 @@
+{
+  "title": "Fête de l’art utställning 2022",
+  "heading": "Medlemmar",
+  "description": "En gemensam utställning med konst, möten och nya perspektiv.",
+  "members": [
+    "Aina Lord",
+    "Claudia Aranda",
+    "Karl Krook",
+    "Kristin Wiklund",
+    "John Manceau",
+    "Vilma Lundholm",
+    "Viyan Yousef Sozali",
+    "Joakim Nyberg",
+    "Maja Lindgren"
+  ],
+  "instagram": {
+    "label": "Följ Fête de l’art på Instagram",
+    "url": "https://www.instagram.com/fetedelart_gbg/",
+    "images": [
+      {
+        "src": "assets/images/instagram/1.jpg",
+        "alt": "Senaste inlägg från Fête de l’art på Instagram",
+        "url": "https://www.instagram.com/p/CljwvmRjqTu/"
+      },
+      {
+        "src": "assets/images/instagram/2.jpg",
+        "alt": "Instagram-inlägg från Fête de l’art",
+        "url": "https://www.instagram.com/p/Cd1RB4iMR_x/"
+      },
+      {
+        "src": "assets/images/instagram/3.jpg",
+        "alt": "Instagram-inlägg från Fête de l’art",
+        "url": "https://www.instagram.com/p/CdK_8miMMnQ/"
+      },
+      {
+        "src": "assets/images/instagram/4.jpg",
+        "alt": "Instagram-inlägg från Fête de l’art",
+        "url": "https://www.instagram.com/p/CcQrYEtMdxK/"
+      },
+      {
+        "src": "assets/images/instagram/5.jpg",
+        "alt": "Instagram-inlägg från Fête de l’art",
+        "url": "https://www.instagram.com/p/CNk8gsEpJ8T/"
+      },
+      {
+        "src": "assets/images/instagram/6.jpg",
+        "alt": "Instagram-inlägg från Fête de l’art",
+        "url": "https://www.instagram.com/p/B_A-wf-pkVS/"
+      }
+    ]
+  }
+}
