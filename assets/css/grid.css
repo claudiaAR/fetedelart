@@ -124,7 +124,7 @@ header {
 .print-grid {
   padding: 1.5rem 1rem 2rem;
   background: #f4eee2;
-  border-top: 1rem solid #000;
+  /* border-top: 1rem solid #000; */
 }
 
 .print-grid-header {
