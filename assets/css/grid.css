@@ -39,7 +39,6 @@ header {
 
 .members-page {
     max-width: 52rem;
-    min-height: 60vh;
     margin: 0 auto;
     padding: 3rem 2rem;
 }
@@ -310,19 +309,36 @@ article {
 }
 
 @media only screen and (max-width: 900px) {
-    .two_box_grid {
-        display: flex;
-        flex-direction: column;
+    html,
+    body,
+    main,
+    .new_block,
+    .two_box_grid,
+    .leftImage,
+    .members-page,
+    footer {
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
     }
 
-    header {
-        display: flex;
-        flex-direction: row;
-        padding: 1rem;
+    body {
+        min-width: 0;
     }
 
-    .instagram-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .leftImage,
+    article {
+        margin-inline: 0;
+    }
+
+    .members-page {
+        margin: 0;
+        padding-inline: 2rem;
+    }
+
+    .image-reveal,
+    .instagram-box {
+        width: 100%;
     }
 }
 @media only screen and (max-width: 450px) {
@@ -394,7 +410,7 @@ article {
     }
 
     footer {
-        height: 100%;
+        height: auto;
     }
     
     article {
@@ -640,4 +656,14 @@ article {
     .roller-cursor {
         display: none;
     }
+}
+
+html,
+body {
+    min-height: 0;
+}
+
+.members-page {
+    min-height: 0;
+    padding: 2rem 1.5rem;
 }
