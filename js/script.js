@@ -1,6 +1,6 @@
 let pressAnimation = null;
 
-fetch('data/mock.json')
+fetch(`data/mock.json?v=${Date.now()}`)
   .then((response) => {
     if (!response.ok) {
       throw new Error('Could not load data/mock.json');
@@ -43,8 +43,26 @@ fetch('data/mock.json')
     if (instagramGrid && data.instagram.images) {
       instagramGrid.replaceChildren();
 
-      data.instagram.images.forEach((image) => {
+      const printGrid = data.printGrid;
+
+      const printGridKicker = document.querySelector('.print-kicker');
+      const printGridTitle = document.querySelector('#instagram-heading');
+      const printGridMeta = document.querySelector('.print-meta p');
+
+      if (printGridKicker) printGridKicker.textContent = printGrid.kicker;
+      if (printGridTitle) printGridTitle.textContent = printGrid.title;
+      if (printGridMeta) printGridMeta.textContent = printGrid.meta;
+
+      const printCards = data.instagram.images.slice(0, printGrid.cards.length);
+
+      printCards.forEach((image, index) => {
+        const cardConfig = printGrid.cards[index];
+        const { label, number, heading, className } = cardConfig;
+        const card = document.createElement('article');
+        card.className = `print-card ${className}`.trim();
+
         const link = document.createElement('a');
+        link.className = 'print-card-image';
         link.href = image.url || data.instagram.url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
@@ -53,9 +71,28 @@ fetch('data/mock.json')
         photo.src = image.src;
         photo.alt = image.alt;
         photo.loading = 'lazy';
-
         link.appendChild(photo);
-        instagramGrid.appendChild(link);
+
+        if (heading) {
+          const title = document.createElement('h3');
+          title.className = 'print-card-heading';
+          title.textContent = heading;
+          link.appendChild(title);
+        }
+
+        if (cardConfig.reelLabel) {
+          const reel = document.createElement('span');
+          reel.className = 'print-reel';
+          reel.textContent = cardConfig.reelLabel;
+          link.appendChild(reel);
+        }
+
+        const caption = document.createElement('span');
+        caption.className = 'print-card-label';
+        caption.textContent = `${number} / ${label}`;
+
+        card.append(link, caption);
+        instagramGrid.appendChild(card);
       });
     }
 

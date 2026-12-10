@@ -120,55 +120,116 @@ header {
   background: transparent;
 }
 
-/* Instagram gallery */
-.instagram-box {
-  padding: 1.5rem;
-  background: #f8f8f8;
+/* Instagram print grid */
+.print-grid {
+  padding: 1.5rem 1rem 2rem;
+  background: #f4eee2;
   border-top: 1rem solid #000;
 }
 
-.instagram-box-header {
+.print-grid-header {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  flex-direction: column;
 }
 
-.instagram-box-header h2 {
+.print-kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.print-grid-header h2 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
 }
 
-.instagram-box-header a {
+.print-meta {
+  min-width: 0;
+  text-align: left;
+}
+
+.print-meta p,
+.print-meta a {
+  margin: 0;
   color: #000;
-  font-weight: bold;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
-.instagram-grid {
+.print-grid-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
 }
 
-.instagram-grid a {
+.print-card {
+  min-width: 0;
+}
+
+.print-card-image {
+  position: relative;
   display: block;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 0.5rem solid #000;
   background: #ddd;
+  text-decoration: none;
 }
 
-.instagram-grid img {
+.print-card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.25s ease;
+  transition: transform 0.45s ease;
 }
 
-.instagram-grid a:hover img {
-  transform: scale(1.04);
+.print-card-image:hover img {
+  transform: scale(1.025);
+}
+
+.print-card-heading {
+  position: absolute;
+  z-index: 2;
+  inset: 1.25rem;
+  margin: 0;
+  color: #000;
+  font-size: clamp(2rem, 4vw, 4.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+}
+
+.print-card-label {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.print-card-tools .print-card-image {
+  background: #ffdd00;
+}
+
+.print-reel {
+  position: absolute;
+  z-index: 3;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.55rem 0.7rem;
+  background: #ffdd00;
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
 }
 
 /* Members page */
@@ -212,9 +273,9 @@ header {
   bottom: 1rem;
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  padding: 0.7rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.55rem;
   border: 1px solid rgba(0, 0, 0, 0.35);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.88);
@@ -246,7 +307,7 @@ header {
 
 .span_animation {
   background: #5553ec;
-  animation: header-color 5s ease-in infinite alternate;
+  animation: header-color 5s ease-in infinite;
 }
 
 /* Custom roller cursor */
@@ -330,6 +391,10 @@ header {
   .instagram-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .print-grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* iPhone portrait */
@@ -401,12 +466,13 @@ header {
 
 /* Footer */
 footer {
-  text-align: center;
+  text-align: left;
   background: #c1cdb8;
 }
 
 .instagram {
-  width: 10%;
-  margin: 0 auto;
-  padding: 20px 1rem;
+  display: block;
+  width: clamp(2.75rem, 4vw, 4rem);
+  margin: 0;
+  padding: 1.25rem 1.5rem;
 }
