@@ -100,3 +100,52 @@ fetch('data/mock.json')
     }
   })
   .catch((error) => console.error(error));
+
+const rollerCursor = document.querySelector('#roller-cursor');
+
+if (
+  rollerCursor &&
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches
+) {
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let currentX = targetX;
+  let currentY = targetY;
+
+  rollerCursor.style.left = `${currentX}px`;
+  rollerCursor.style.top = `${currentY}px`;
+  rollerCursor.classList.add('is-visible');
+
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+
+    targetX = event.clientX;
+    targetY = event.clientY;
+  });
+
+  document.documentElement.addEventListener('mouseleave', () => {
+    rollerCursor.classList.remove('is-visible');
+  });
+
+  document.documentElement.addEventListener('mouseenter', () => {
+    rollerCursor.classList.add('is-visible');
+  });
+
+  window.addEventListener('pointerdown', () => {
+    rollerCursor.classList.add('is-pressed');
+  });
+
+  window.addEventListener('pointerup', () => {
+    rollerCursor.classList.remove('is-pressed');
+  });
+
+  function moveRollerCursor() {
+    currentX += (targetX - currentX) * 0.18;
+    currentY += (targetY - currentY) * 0.18;
+    rollerCursor.style.left = `${currentX}px`;
+    rollerCursor.style.top = `${currentY}px`;
+    requestAnimationFrame(moveRollerCursor);
+  }
+
+  moveRollerCursor();
+}
