@@ -48,5 +48,31 @@
         "url": "https://www.instagram.com/p/B_A-wf-pkVS/"
       }
     ]
+  },
+  "printGrid": {
+    "kicker": "",
+    "title": "The print room",
+    "meta": "",
+    "cards": [
+      {
+        "number": "01",
+        "label": "Tool study",
+        "heading": "",
+        "className": "print-card-tools"
+      },
+      {
+        "number": "02",
+        "label": "Ink on paper",
+        "heading": "",
+        "className": ""
+      },
+      {
+        "number": "03",
+        "label": "Press in motion",
+        "heading": "",
+        "className": "print-card-reel",
+        "reelLabel": "REEL"
+      }
+    ]
   }
 }
