@@ -14,38 +14,42 @@
     "Maja Lindgren"
   ],
   "instagram": {
-    "label": "Följ Fête de l’art på Instagram",
-    "url": "https://www.instagram.com/fetedelart_gbg/",
+    "label": "Följ Claudia aranda på Instagram",
+    "url": "https://www.instagram.com/claudiaprints/",
+    "feedUrl": "/api/instagram",
     "images": [
       {
-        "src": "assets/images/instagram/1.jpg",
-        "alt": "Senaste inlägg från Fête de l’art på Instagram",
-        "url": "https://www.instagram.com/p/CljwvmRjqTu/"
+        "src": "assets/images/claudiaprints/bridge.png",
+        "alt": "Photo by Claudia aranda on Instagram",
+        "url": "https://www.instagram.com/claudiaprints/p/BFtGskyhpbY/",
+        "title": "Forgotten memories of a storm",
+        "date": "",
+        "size": "9 × 12 cm",
+        "edition": "10",
+        "technique": "djuptryck",
+        "category": "Djuptryck"
       },
       {
-        "src": "assets/images/instagram/2.jpg",
-        "alt": "Instagram-inlägg från Fête de l’art",
-        "url": "https://www.instagram.com/p/Cd1RB4iMR_x/"
+        "src": "assets/images/claudiaprints/book.png",
+        "alt": "Photo by Claudia aranda on Instagram",
+        "url": "https://www.instagram.com/claudiaprints/p/BFtGf1-hpau/",
+        "title": "10/02/27 3:34 8,8 3:25",
+        "date": "",
+        "size": "14 × 12 cm",
+        "edition": "1",
+        "technique": "artist´s book",
+        "category": "Artist´s book"
       },
       {
-        "src": "assets/images/instagram/3.jpg",
-        "alt": "Instagram-inlägg från Fête de l’art",
-        "url": "https://www.instagram.com/p/CdK_8miMMnQ/"
-      },
-      {
-        "src": "assets/images/instagram/4.jpg",
-        "alt": "Instagram-inlägg från Fête de l’art",
-        "url": "https://www.instagram.com/p/CcQrYEtMdxK/"
-      },
-      {
-        "src": "assets/images/instagram/5.jpg",
-        "alt": "Instagram-inlägg från Fête de l’art",
-        "url": "https://www.instagram.com/p/CNk8gsEpJ8T/"
-      },
-      {
-        "src": "assets/images/instagram/6.jpg",
-        "alt": "Instagram-inlägg från Fête de l’art",
-        "url": "https://www.instagram.com/p/B_A-wf-pkVS/"
+        "src": "assets/images/claudiaprints/cars.png",
+        "alt": "Photo by Claudia aranda on Instagram",
+        "url": "https://www.instagram.com/claudiaprints/p/BFtGb1QBpaj/",
+        "title": "Forgotten memories of a storm",
+        "date": "",
+        "size": "9 × 12 cm",
+        "edition": "10",
+        "technique": "djuptryck",
+        "category": "Djuptryck"
       }
     ]
   },
@@ -54,25 +58,19 @@
     "title": "The print room",
     "meta": "",
     "cards": [
-      {
-        "number": "01",
-        "label": "Tool study",
-        "heading": "",
-        "className": "print-card-tools"
-      },
-      {
-        "number": "02",
-        "label": "Ink on paper",
-        "heading": "",
-        "className": ""
-      },
-      {
-        "number": "03",
-        "label": "Press in motion",
-        "heading": "",
-        "className": "print-card-reel",
-        "reelLabel": "REEL"
-      }
+      { "number": "01", "label": "ARTWORK", "className": "" },
+      { "number": "03", "label": "ARTWORK", "className": "" },
+      { "number": "02", "label": "ARTWORK", "className": "" }
     ]
+  },
+  "membersMenu": {
+    "kicker": "Bakom verken",
+    "title": "Om grafiken",
+    "lead": "Möt personerna bakom verken och upptäck vad som händer mellan idé och färdigt tryck.",
+    "description": "I grafiken syns spåren av arbetet: hur färgen lägger sig, hur papperet tar emot den och hur trycket förändras från ett avtryck till nästa.",
+    "image": "assets/images/instagram/2.jpg",
+    "imageAlt": "Detalj från grafiskt arbete",
+    "caption": "Detalj / färg på papper",
+    "footer": "Fête de l’art"
   }
 }

@@ -53,47 +53,107 @@ fetch(`data/mock.json?v=${Date.now()}`)
       if (printGridTitle) printGridTitle.textContent = printGrid.title;
       if (printGridMeta) printGridMeta.textContent = printGrid.meta;
 
-      const printCards = data.instagram.images.slice(0, printGrid.cards.length);
+      const fallbackCards = data.instagram.images.slice(
+        0,
+        printGrid.cards.length,
+      );
 
-      printCards.forEach((image, index) => {
-        const cardConfig = printGrid.cards[index];
-        const { label, number, heading, className } = cardConfig;
-        const card = document.createElement('article');
-        card.className = `print-card ${className}`.trim();
+      const renderCards = (cards) => {
+        instagramGrid.replaceChildren();
 
-        const link = document.createElement('a');
-        link.className = 'print-card-image';
-        link.href = image.url || data.instagram.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
+        cards.slice(0, printGrid.cards.length).forEach((image, index) => {
+          const cardConfig = printGrid.cards[index];
+          const card = document.createElement('article');
+          card.className = `archive-card ${cardConfig.className}`.trim();
 
-        const photo = document.createElement('img');
-        photo.src = image.src;
-        photo.alt = image.alt;
-        photo.loading = 'lazy';
-        link.appendChild(photo);
+          const top = document.createElement('div');
+          top.className = 'archive-card-top';
 
-        if (heading) {
+          const label = document.createElement('p');
+          label.className = 'archive-card-label';
+          label.textContent = `${cardConfig.number} / ${cardConfig.label}`;
+
           const title = document.createElement('h3');
-          title.className = 'print-card-heading';
-          title.textContent = heading;
-          link.appendChild(title);
-        }
+          title.className = 'archive-card-title';
+          title.textContent = image.title || 'Instagram artwork';
 
-        if (cardConfig.reelLabel) {
-          const reel = document.createElement('span');
-          reel.className = 'print-reel';
-          reel.textContent = cardConfig.reelLabel;
-          link.appendChild(reel);
-        }
+          top.append(label, title);
 
-        const caption = document.createElement('span');
-        caption.className = 'print-card-label';
-        caption.textContent = `${number} / ${label}`;
+          if (image.date) {
+            const parsedDate = new Date(image.date);
+            const date = document.createElement('p');
+            date.className = 'archive-card-date';
+            date.textContent = Number.isNaN(parsedDate.getTime())
+              ? image.date
+              : parsedDate.toLocaleString('sv-SE', {
+                  year: 'numeric',
+                  month: '2-digit',
+                  day: '2-digit',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                });
+            top.append(date);
+          }
 
-        card.append(link, caption);
-        instagramGrid.appendChild(card);
-      });
+          const link = document.createElement('a');
+          link.className = 'archive-card-image';
+          link.href = image.url || data.instagram.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+
+          const photo = document.createElement('img');
+          photo.src = image.src;
+          photo.alt = image.alt || 'Instagram artwork';
+          photo.loading = 'lazy';
+          link.appendChild(photo);
+
+          const details = document.createElement('div');
+          details.className = 'archive-card-details';
+          details.innerHTML = `
+            <p>Mått: ${image.size || 'Se inlägget'}</p>
+            <p>Upplaga: ${image.edition || 'Digitalt verk'}</p>
+            <p>Teknik: ${image.technique || 'Instagram'}</p>
+          `;
+
+          const footer = document.createElement('p');
+          footer.className = 'archive-card-footer';
+          footer.textContent = `${cardConfig.number}  ${image.category || cardConfig.label}`;
+
+          card.append(top, link, details, footer);
+          instagramGrid.appendChild(card);
+        });
+
+        window.setTimeout(() => {
+          if (window.instgrm?.Embeds?.process) {
+            window.instgrm.Embeds.process();
+          }
+        }, 0);
+      };
+
+      renderCards(fallbackCards);
+
+      if (data.instagram.feedUrl) {
+        fetch(`${data.instagram.feedUrl}?v=${Date.now()}`)
+          .then((response) => {
+            if (!response.ok) throw new Error('Instagram feed unavailable');
+            return response.json();
+          })
+          .then((feed) => {
+            if (feed.posts?.length) {
+              const liveCards = feed.posts.map((post, index) => ({
+                ...fallbackCards[index],
+                ...post,
+                alt: post.alt,
+              }));
+              renderCards(liveCards);
+            }
+          })
+          .catch(() => renderCards(fallbackCards));
+      }
+
+      if (window.instgrm?.Embeds?.process) {
+        window.instgrm.Embeds.process();
+      }
     }
 
     const pressContainer = document.querySelector('#press-animation');
@@ -133,6 +193,77 @@ fetch(`data/mock.json?v=${Date.now()}`)
           animationsPaused ? 'Resume animations' : 'Pause animations',
         );
         animationToggle.classList.toggle('is-paused', animationsPaused);
+      });
+    }
+
+    const membersMenu = document.querySelector('#members-menu');
+    const membersBackdrop = document.querySelector('#members-menu-backdrop');
+    const membersOpen = document.querySelector('#members-menu-open');
+    const membersClose = document.querySelector('#members-menu-close');
+
+    if (
+      membersMenu &&
+      membersBackdrop &&
+      membersOpen &&
+      membersClose &&
+      data.membersMenu
+    ) {
+      const menu = data.membersMenu;
+
+      document.querySelector('#members-menu-kicker').textContent = menu.kicker;
+      document.querySelector('#members-menu-title').textContent = menu.title;
+      document.querySelector('#members-menu-lead').textContent = menu.lead;
+      document.querySelector('#members-menu-description').textContent =
+        menu.description;
+
+      const menuImage = document.querySelector('#members-menu-image');
+      menuImage.src = menu.image;
+      menuImage.alt = menu.imageAlt;
+
+      document.querySelector('#members-menu-caption').textContent =
+        menu.caption;
+
+      const memberMenuList = document.querySelector('#members-menu-list');
+      memberMenuList.replaceChildren();
+      data.members.forEach((member) => {
+        const item = document.createElement('li');
+        item.textContent = member;
+        memberMenuList.appendChild(item);
+      });
+
+      document.querySelector('#members-menu-footer').textContent = menu.footer;
+
+      const openMembersMenu = () => {
+        membersMenu.classList.add('is-open');
+        membersBackdrop.classList.add('is-open');
+        membersMenu.setAttribute('aria-hidden', 'false');
+        membersBackdrop.setAttribute('aria-hidden', 'false');
+        membersOpen.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('members-menu-open');
+        membersClose.focus();
+      };
+
+      const closeMembersMenu = () => {
+        membersMenu.classList.remove('is-open');
+        membersBackdrop.classList.remove('is-open');
+        membersMenu.setAttribute('aria-hidden', 'true');
+        membersBackdrop.setAttribute('aria-hidden', 'true');
+        membersOpen.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('members-menu-open');
+        membersOpen.focus();
+      };
+
+      membersOpen.addEventListener('click', openMembersMenu);
+      membersClose.addEventListener('click', closeMembersMenu);
+      membersBackdrop.addEventListener('click', closeMembersMenu);
+
+      document.addEventListener('keydown', (event) => {
+        if (
+          event.key === 'Escape' &&
+          membersMenu.classList.contains('is-open')
+        ) {
+          closeMembersMenu();
+        }
       });
     }
   })
