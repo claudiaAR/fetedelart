@@ -8,6 +8,9 @@
 
     <link rel="stylesheet" href="assets/css/grid.css" />
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
   </head>
 
   <body>
@@ -15,7 +18,7 @@
             <img class="logo" src="assets/images/feteDelart.png" alt="Black and white cutout text that reads fete de l'art">
           
             <nav class="site-nav">
-                <a href="medlemmar.html">Medlemmar</a>
+                <button id="members-menu-open" class="members-menu-open" type="button" aria-controls="members-menu" aria-expanded="false">Medlemmar</button>
             </nav>
             <div class="names">
     
@@ -58,7 +61,22 @@
         </a>
       </footer>
 
+      <div id="members-menu-backdrop" class="members-menu-backdrop" aria-hidden="true"></div>
+    <aside id="members-menu" class="members-menu" aria-hidden="true" aria-labelledby="members-menu-title">
+      <div class="members-menu-topbar">
+        <p class="members-menu-kicker"><span></span><span id="members-menu-kicker">Bakom verken</span></p>
+        <button id="members-menu-close" class="members-menu-close" type="button" aria-label="Stäng medlemmar">×</button>
+      </div>
+      <h2 id="members-menu-title">Medlemmar</h2>
+      <p id="members-menu-lead" class="members-menu-lead"></p>
+      <p id="members-menu-description" class="members-menu-description"></p>
+      <ul id="members-menu-list" class="members-menu-list"></ul>
+      <img id="members-menu-image" class="members-menu-image" src="" alt="">
+      <p id="members-menu-caption" class="members-menu-caption"></p>
+      <p id="members-menu-footer" class="members-menu-footer"></p>
+    </aside>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-    <script src="js/script.js?v=3"></script>
+    <script src="js/script.js?v=4"></script>
   </body>
 </html>

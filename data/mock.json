@@ -74,5 +74,15 @@
         "reelLabel": "REEL"
       }
     ]
+  },
+  "membersMenu": {
+    "kicker": "Bakom verken",
+    "title": "Om grafiken",
+    "lead": "Möt personerna bakom verken och upptäck vad som händer mellan idé och färdigt tryck.",
+    "description": "I grafiken syns spåren av arbetet: hur färgen lägger sig, hur papperet tar emot den och hur trycket förändras från ett avtryck till nästa.",
+    "image": "assets/images/instagram/2.jpg",
+    "imageAlt": "Detalj från grafiskt arbete",
+    "caption": "Detalj / färg på papper",
+    "footer": "Fête de l’art"
   }
 }

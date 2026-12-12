@@ -135,6 +135,77 @@ fetch(`data/mock.json?v=${Date.now()}`)
         animationToggle.classList.toggle('is-paused', animationsPaused);
       });
     }
+
+    const membersMenu = document.querySelector('#members-menu');
+    const membersBackdrop = document.querySelector('#members-menu-backdrop');
+    const membersOpen = document.querySelector('#members-menu-open');
+    const membersClose = document.querySelector('#members-menu-close');
+
+    if (
+      membersMenu &&
+      membersBackdrop &&
+      membersOpen &&
+      membersClose &&
+      data.membersMenu
+    ) {
+      const menu = data.membersMenu;
+
+      document.querySelector('#members-menu-kicker').textContent = menu.kicker;
+      document.querySelector('#members-menu-title').textContent = menu.title;
+      document.querySelector('#members-menu-lead').textContent = menu.lead;
+      document.querySelector('#members-menu-description').textContent =
+        menu.description;
+
+      const menuImage = document.querySelector('#members-menu-image');
+      menuImage.src = menu.image;
+      menuImage.alt = menu.imageAlt;
+
+      document.querySelector('#members-menu-caption').textContent =
+        menu.caption;
+
+      const memberMenuList = document.querySelector('#members-menu-list');
+      memberMenuList.replaceChildren();
+      data.members.forEach((member) => {
+        const item = document.createElement('li');
+        item.textContent = member;
+        memberMenuList.appendChild(item);
+      });
+
+      document.querySelector('#members-menu-footer').textContent = menu.footer;
+
+      const openMembersMenu = () => {
+        membersMenu.classList.add('is-open');
+        membersBackdrop.classList.add('is-open');
+        membersMenu.setAttribute('aria-hidden', 'false');
+        membersBackdrop.setAttribute('aria-hidden', 'false');
+        membersOpen.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('members-menu-open');
+        membersClose.focus();
+      };
+
+      const closeMembersMenu = () => {
+        membersMenu.classList.remove('is-open');
+        membersBackdrop.classList.remove('is-open');
+        membersMenu.setAttribute('aria-hidden', 'true');
+        membersBackdrop.setAttribute('aria-hidden', 'true');
+        membersOpen.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('members-menu-open');
+        membersOpen.focus();
+      };
+
+      membersOpen.addEventListener('click', openMembersMenu);
+      membersClose.addEventListener('click', closeMembersMenu);
+      membersBackdrop.addEventListener('click', closeMembersMenu);
+
+      document.addEventListener('keydown', (event) => {
+        if (
+          event.key === 'Escape' &&
+          membersMenu.classList.contains('is-open')
+        ) {
+          closeMembersMenu();
+        }
+      });
+    }
   })
   .catch((error) => console.error(error));
 
