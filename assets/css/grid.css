@@ -457,6 +457,18 @@ header {
     margin: 0;
     padding: 2rem 1.5rem;
   }
+
+  .archive-card {
+    padding: 1rem;
+  }
+
+  .archive-card-top {
+    min-height: 6.5rem;
+  }
+
+  .archive-card-image {
+    height: 16rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -664,4 +676,70 @@ h3 {
 .members-menu-list li,
 .print-card-label {
   font-weight: 400;
+}
+
+/* Archive cards */
+.archive-card {
+  min-width: 0;
+  padding: 1.25rem;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.archive-card-top {
+  min-height: 7.5rem;
+}
+
+.archive-card-label {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.archive-card-title {
+  max-width: 24rem;
+  margin: 0;
+  font-size: clamp(1.35rem, 2.6vw, 2.35rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.archive-card-date {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.archive-card-image {
+  display: block;
+  width: 100%;
+  height: clamp(13rem, 24vw, 18rem);
+  overflow: hidden;
+  background: #eee;
+}
+
+.archive-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.archive-card-details {
+  min-height: 5.25rem;
+  padding: 1rem 0 0.75rem;
+  border-bottom: 1px solid #000;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.archive-card-details p {
+  margin: 0;
+}
+
+.archive-card-footer {
+  margin: 1.25rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 800;
 }

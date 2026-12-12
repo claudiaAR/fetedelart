@@ -53,47 +53,107 @@ fetch(`data/mock.json?v=${Date.now()}`)
       if (printGridTitle) printGridTitle.textContent = printGrid.title;
       if (printGridMeta) printGridMeta.textContent = printGrid.meta;
 
-      const printCards = data.instagram.images.slice(0, printGrid.cards.length);
+      const fallbackCards = data.instagram.images.slice(
+        0,
+        printGrid.cards.length,
+      );
 
-      printCards.forEach((image, index) => {
-        const cardConfig = printGrid.cards[index];
-        const { label, number, heading, className } = cardConfig;
-        const card = document.createElement('article');
-        card.className = `print-card ${className}`.trim();
+      const renderCards = (cards) => {
+        instagramGrid.replaceChildren();
 
-        const link = document.createElement('a');
-        link.className = 'print-card-image';
-        link.href = image.url || data.instagram.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
+        cards.slice(0, printGrid.cards.length).forEach((image, index) => {
+          const cardConfig = printGrid.cards[index];
+          const card = document.createElement('article');
+          card.className = `archive-card ${cardConfig.className}`.trim();
 
-        const photo = document.createElement('img');
-        photo.src = image.src;
-        photo.alt = image.alt;
-        photo.loading = 'lazy';
-        link.appendChild(photo);
+          const top = document.createElement('div');
+          top.className = 'archive-card-top';
 
-        if (heading) {
+          const label = document.createElement('p');
+          label.className = 'archive-card-label';
+          label.textContent = `${cardConfig.number} / ${cardConfig.label}`;
+
           const title = document.createElement('h3');
-          title.className = 'print-card-heading';
-          title.textContent = heading;
-          link.appendChild(title);
-        }
+          title.className = 'archive-card-title';
+          title.textContent = image.title || 'Instagram artwork';
 
-        if (cardConfig.reelLabel) {
-          const reel = document.createElement('span');
-          reel.className = 'print-reel';
-          reel.textContent = cardConfig.reelLabel;
-          link.appendChild(reel);
-        }
+          top.append(label, title);
 
-        const caption = document.createElement('span');
-        caption.className = 'print-card-label';
-        caption.textContent = `${number} / ${label}`;
+          if (image.date) {
+            const parsedDate = new Date(image.date);
+            const date = document.createElement('p');
+            date.className = 'archive-card-date';
+            date.textContent = Number.isNaN(parsedDate.getTime())
+              ? image.date
+              : parsedDate.toLocaleString('sv-SE', {
+                  year: 'numeric',
+                  month: '2-digit',
+                  day: '2-digit',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                });
+            top.append(date);
+          }
 
-        card.append(link, caption);
-        instagramGrid.appendChild(card);
-      });
+          const link = document.createElement('a');
+          link.className = 'archive-card-image';
+          link.href = image.url || data.instagram.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+
+          const photo = document.createElement('img');
+          photo.src = image.src;
+          photo.alt = image.alt || 'Instagram artwork';
+          photo.loading = 'lazy';
+          link.appendChild(photo);
+
+          const details = document.createElement('div');
+          details.className = 'archive-card-details';
+          details.innerHTML = `
+            <p>Mått: ${image.size || 'Se inlägget'}</p>
+            <p>Upplaga: ${image.edition || 'Digitalt verk'}</p>
+            <p>Teknik: ${image.technique || 'Instagram'}</p>
+          `;
+
+          const footer = document.createElement('p');
+          footer.className = 'archive-card-footer';
+          footer.textContent = `${cardConfig.number}  ${image.category || cardConfig.label}`;
+
+          card.append(top, link, details, footer);
+          instagramGrid.appendChild(card);
+        });
+
+        window.setTimeout(() => {
+          if (window.instgrm?.Embeds?.process) {
+            window.instgrm.Embeds.process();
+          }
+        }, 0);
+      };
+
+      renderCards(fallbackCards);
+
+      if (data.instagram.feedUrl) {
+        fetch(`${data.instagram.feedUrl}?v=${Date.now()}`)
+          .then((response) => {
+            if (!response.ok) throw new Error('Instagram feed unavailable');
+            return response.json();
+          })
+          .then((feed) => {
+            if (feed.posts?.length) {
+              const liveCards = feed.posts.map((post, index) => ({
+                ...fallbackCards[index],
+                ...post,
+                alt: post.alt,
+              }));
+              renderCards(liveCards);
+            }
+          })
+          .catch(() => renderCards(fallbackCards));
+      }
+
+      if (window.instgrm?.Embeds?.process) {
+        window.instgrm.Embeds.process();
+      }
     }
 
     const pressContainer = document.querySelector('#press-animation');
