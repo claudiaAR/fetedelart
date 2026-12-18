@@ -1,5 +1,17 @@
 /* Base */
 html,
+body,
+button,
+input,
+select,
+textarea,
+a,
+.members-menu,
+.members-page {
+  font-family: "Inter", Helvetica, Arial, sans-serif;
+}
+
+html,
 body {
   margin: 0;
   min-height: 0;
@@ -7,9 +19,8 @@ body {
 }
 
 body {
-  color: #000;
-  font-family: "Inter", Helvetica, Arial, sans-serif;
   font-weight: 400;
+  color: #000;
 }
 
 img,
@@ -659,6 +670,7 @@ body.members-menu-open {
 h1,
 h2,
 h3 {
+  font-family: "Inter", Helvetica, Arial, sans-serif;
   font-weight: 700;
 }
 
@@ -669,6 +681,7 @@ h3 {
 }
 
 .members-menu-lead {
+  font-family: "Inter", Helvetica, Arial, sans-serif;
   font-weight: 500;
 }
 
@@ -742,4 +755,16 @@ h3 {
   margin: 1.25rem 0 0;
   font-size: 0.78rem;
   font-weight: 800;
+}
+
+body,
+main,
+header,
+.print-grid,
+.members-menu {
+  font-family: "Inter", Helvetica, Arial, sans-serif;
+}
+
+body:not(.members-menu-open) {
+  font-weight: 400;
 }
